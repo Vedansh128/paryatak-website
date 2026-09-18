@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
           "Discover destinations, find less-crowded places and support local tourism businesses across India.",
       },
     ],
-    links: [{ rel: "preload", as: "image", href: "/images/hero.jpg", fetchpriority: "high" }],
+    links: [{ rel: "preload", as: "image", href: "/images/hero.jpg", fetchPriority: "high" }],
   }),
   component: Home,
 });
