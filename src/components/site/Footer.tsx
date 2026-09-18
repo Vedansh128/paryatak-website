@@ -27,10 +27,10 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/20 text-ink-foreground">
+            <span className="brand-mark grid size-9 place-items-center rounded-xl text-primary-foreground">
               <Compass className="size-5" aria-hidden="true" />
             </span>
-            <span className="text-lg font-extrabold tracking-tight">PARYATAK</span>
+            <span className="brand-wordmark text-lg font-extrabold">PARYATAK</span>
           </div>
           <p className="mt-3 text-sm text-ink-foreground/70">Discover. Plan. Experience.</p>
           <p className="mt-4 text-sm text-ink-foreground/60">

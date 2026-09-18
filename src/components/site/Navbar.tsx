@@ -3,6 +3,7 @@ import { Menu, X, Compass, Heart, Briefcase, Shield, User, MapPinned } from "luc
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -30,10 +31,10 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-surface/85 backdrop-blur-xl">
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid size-9 place-items-center rounded-xl gradient-brand text-primary-foreground">
+          <span className="brand-mark grid size-9 place-items-center rounded-xl text-primary-foreground">
             <Compass className="size-5" aria-hidden="true" />
           </span>
-          <span className="text-lg font-extrabold tracking-tight">PARYATAK</span>
+          <span className="brand-wordmark text-lg font-extrabold">PARYATAK</span>
         </Link>
 
         <nav
@@ -54,6 +55,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-1 lg:flex">
+          <ThemeToggle />
           {user ? (
             <>
               {accountLinks.map((link) => (
@@ -81,15 +83,19 @@ export function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-lg border border-border text-foreground lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </Button>
+        </div>
       </div>
 
       {open ? (
@@ -107,6 +113,7 @@ export function Navbar() {
               </Link>
             ))}
             <span className="mt-2 border-t border-border pt-2" />
+            <ThemeToggle showLabel />
             {user ? (
               accountLinks.map((link) => (
                 <Link
