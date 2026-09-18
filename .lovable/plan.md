@@ -1,40 +1,27 @@
-# Running PARYATAK without the backend
+# Clean up unused backend code
 
-## First, the current state
+Your site's features (destinations, experiences, accounts, trips, bookings, reviews, business and admin areas) all still use the backend, so the plan keeps every working feature untouched and only removes code nothing uses.
 
-I checked: the project's backend (Lovable Cloud) is still connected and responding normally, and the site's saved data, logins, bookings and admin area all still read from it. So nothing is broken right now. If you disconnected it from the Cloud settings, that action is permanent and all stored data (accounts, trips, favourites, bookings, reviews) is gone.
+## What gets removed
 
-Because you skipped the questions, this plan assumes what you said at face value: you want PARYATAK to work with no backend at all.
+- Three backend helper files that no page or feature imports: the admin-level client, the sign-in check for server code, and the scheduled-job helper.
+- The sign-in token attacher wired into the app's start-up. No server-side feature requires a signed-in token, so it currently runs an extra session lookup on every server call for nothing. Removing it also makes those calls slightly faster.
 
-## What the site keeps
+## What stays, and why
 
-Everything a visitor browses stays, served from data built into the site itself:
+- The main backend connection used by every page — removing it would break destinations, sign-in, saved trips, favourites, bookings, reviews, the business dashboard and the admin dashboard.
+- The saved-session helper and the generated data types, both still in use.
+- The backend settings values in the environment file are generated and managed automatically; they are not editable by hand and removing them would break the connection.
 
-- Home page with popular destinations and hidden gems
-- Explore, destination detail pages, hidden gems, with crowd and cost info
-- Experiences list and experience detail pages
-- AI trip planner (day-by-day itinerary and budget from the built-in destination data)
-- Map with directions and smart route
-- Local guide chat and the chat assistant bubble
-- Emergency contacts, including the national numbers
-- Weather panel (live if a weather key is present, otherwise the demo reading it already shows)
+## Technical detail
 
-## What changes
+Delete:
+- `src/integrations/supabase/client.server.ts` (no importer)
+- `src/integrations/supabase/auth-middleware.ts` (no `requireSupabaseAuth` usage anywhere)
+- `src/integrations/supabase/cron-auth.ts` (no importer)
 
-- **Accounts go away.** No sign in, register or profile page. The sign-in link is removed from the menu.
-- **Saved trips and favourites move into the visitor's own browser.** They still work on that device, but they are not shared between devices and are lost if the visitor clears their browser.
-- **Booking requests, reviews, business dashboard and admin dashboard are removed.** Those need real accounts and a shared database; without a backend there is nowhere for a host or admin to receive anything. Experience pages instead show the host's contact details so a visitor can call directly.
-- Existing reviews shown on destination pages are replaced by the same "What visitors say" card built from the seeded review text bundled with the site, with no way to add new ones.
+Edit `src/start.ts`: drop the `attachSupabaseAuth` import and remove it from `functionMiddleware`, leaving `functionMiddleware: []` off entirely and `requestMiddleware: [errorMiddleware, csrfMiddleware]` unchanged.
 
-This is the honest trade-off: a backend-free PARYATAK is a great showcase and demo site, but it can no longer support the three-role flows (tourist books, host accepts, admin verifies) from the original brief.
+Keep `client.ts`, `previewAuthStorage.ts`, `types.ts` and the `.env` entries (all referenced or auto-generated).
 
-## Technical outline
-
-- Add `src/data/` modules holding the destinations, hidden gems, experiences, businesses, seeded reviews and emergency contacts currently stored in the database, exported as typed arrays.
-- Rewrite `destinations.functions.ts`, `catalog.functions.ts`, `review-summary.functions.ts` to read those arrays instead of querying the database; drop the caching layer since data is now static.
-- `guide.functions.ts` and `weather.functions.ts` keep working unchanged (they use the AI gateway and OpenWeather, not the database).
-- Replace `src/lib/favorites.ts` and trip persistence with `localStorage`-backed helpers; keep the same function names so the pages need only small edits.
-- Delete `src/lib/auth.tsx`, `src/routes/auth.tsx`, the whole `src/routes/_authenticated/` folder except a rewritten `my-trips` and `favorites` moved to top-level unauthenticated routes, and `src/integrations/supabase/*`.
-- Remove `attachSupabaseAuth` from `src/start.ts`, drop the `@supabase/supabase-js` dependency, and strip the Supabase entries from `.env`.
-- Update `Navbar`, `Footer` and `roadmap.md` accordingly; keep every page's own title and description metadata.
-- Verify all remaining routes load with no console errors at desktop and mobile widths.
+Verify afterwards with a typecheck and a browser pass over the home page, explore, a destination page, experiences and the sign-in page, confirming no console errors and that data still loads.
