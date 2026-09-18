@@ -8,7 +8,7 @@ import { destinationsQuery, formatInr } from "@/lib/destinations-query";
 import { experiencesQuery } from "@/lib/catalog-query";
 import { useFavorites } from "@/lib/favorites";
 
-export const Route = createFileRoute("/_authenticated/favorites")({
+export const Route = createFileRoute("/favorites")({
   head: () => ({
     meta: [
       { title: "Your favourites | PARYATAK" },

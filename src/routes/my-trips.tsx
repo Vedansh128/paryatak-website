@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { formatInr } from "@/lib/destinations-query";
 
-export const Route = createFileRoute("/_authenticated/my-trips")({
+export const Route = createFileRoute("/my-trips")({
   head: () => ({
     meta: [
       { title: "My trips | PARYATAK" },

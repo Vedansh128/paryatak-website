@@ -9,7 +9,7 @@ import { formatInr } from "@/lib/destinations-query";
 import { experiencesQuery } from "@/lib/catalog-query";
 import type { CostBreakdown, ItineraryDay } from "@/lib/itinerary";
 
-export const Route = createFileRoute("/_authenticated/trip/$id")({
+export const Route = createFileRoute("/trip/$id")({
   head: () => ({
     meta: [
       { title: "Trip details | PARYATAK" },
