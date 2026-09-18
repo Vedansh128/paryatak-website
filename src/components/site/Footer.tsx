@@ -1,6 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { Compass } from "lucide-react";
 
+const EXPLORE = [
+  { to: "/explore", label: "Destinations" },
+  { to: "/hidden-gems", label: "Hidden Gems" },
+  { to: "/experiences", label: "Experiences" },
+  { to: "/ai-planner", label: "AI Planner" },
+  { to: "/local-guide", label: "Local Guide" },
+  { to: "/map", label: "Map" },
+] as const;
+
+const BUSINESS = [
+  { to: "/auth", label: "Join PARYATAK" },
+  { to: "/business", label: "Business Dashboard" },
+] as const;
+
+const SUPPORT = [
+  { to: "/emergency", label: "Emergency Assistance" },
+  { to: "/local-guide", label: "Ask a question" },
+  { to: "/profile", label: "Your account" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="mt-24 bg-ink text-ink-foreground">
@@ -13,43 +33,33 @@ export function Footer() {
             <span className="text-lg font-extrabold tracking-tight">PARYATAK</span>
           </div>
           <p className="mt-3 text-sm text-ink-foreground/70">Discover. Plan. Experience.</p>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-foreground/60">
-            Explore
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm">
-            <li>
-              <Link to="/explore" className="text-ink-foreground/80 hover:text-ink-foreground">
-                Destinations
-              </Link>
-            </li>
-            <li>
-              <Link to="/hidden-gems" className="text-ink-foreground/80 hover:text-ink-foreground">
-                Hidden Gems
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-foreground/60">
-            For businesses
-          </h2>
-          <p className="mt-3 text-sm text-ink-foreground/70">
-            Homestays, guides, artisans and experience providers get discovered on PARYATAK.
-          </p>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-foreground/60">
-            Good to know
-          </h2>
-          <p className="mt-3 text-sm text-ink-foreground/70">
+          <p className="mt-4 text-sm text-ink-foreground/60">
             Crowd levels and estimated costs are based on PARYATAK destination data, not live feeds.
           </p>
         </div>
+
+        {(
+          [
+            ["Explore", EXPLORE],
+            ["For businesses", BUSINESS],
+            ["Support", SUPPORT],
+          ] as const
+        ).map(([heading, links]) => (
+          <div key={heading}>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink-foreground/60">
+              {heading}
+            </h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {links.map((link) => (
+                <li key={`${heading}-${link.to}-${link.label}`}>
+                  <Link to={link.to} className="text-ink-foreground/80 hover:text-ink-foreground">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className="border-t border-ink-foreground/10 py-6">

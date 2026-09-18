@@ -18,3 +18,6 @@
 ## Phase 3 — Marketplace & dashboards
 - [ ] Experiences + booking requests
 - [ ] Business dashboard, admin dashboard, reviews
+
+## Phase 4 — Visual direction
+- [ ] Review https://gemspotter-ai.lovable.app/ and align PARYATAK's look with it

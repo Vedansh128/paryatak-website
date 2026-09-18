@@ -1,16 +1,30 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Compass } from "lucide-react";
+import { Menu, X, Compass, Heart, Briefcase, Shield, User, MapPinned } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/explore", label: "Explore" },
   { to: "/hidden-gems", label: "Hidden Gems" },
+  { to: "/ai-planner", label: "AI Planner" },
+  { to: "/experiences", label: "Experiences" },
+  { to: "/map", label: "Map" },
+  { to: "/local-guide", label: "Local Guide" },
 ] as const;
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { user, isBusiness, isAdmin } = useAuth();
+
+  const accountLinks = [
+    { to: "/favorites", label: "Favourites", icon: Heart },
+    { to: "/my-trips", label: "My Trips", icon: MapPinned },
+    ...(isBusiness ? [{ to: "/business", label: "Business Dashboard", icon: Briefcase }] : []),
+    ...(isAdmin ? [{ to: "/admin", label: "Admin Dashboard", icon: Shield }] : []),
+    { to: "/profile", label: "Profile", icon: User },
+  ] as const;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-surface/85 backdrop-blur-xl">
@@ -22,7 +36,7 @@ export function Navbar() {
           <span className="text-lg font-extrabold tracking-tight">PARYATAK</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
@@ -36,15 +50,37 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:flex">
-          <Button asChild variant="hero" size="default">
-            <Link to="/explore">Start exploring</Link>
-          </Button>
+        <div className="hidden items-center gap-1 lg:flex">
+          {user ? (
+            <>
+              {accountLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  aria-label={link.label}
+                  title={link.label}
+                  className="grid size-10 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
+                  activeProps={{ className: "bg-primary-soft text-primary" }}
+                >
+                  <link.icon className="size-5" aria-hidden="true" />
+                </Link>
+              ))}
+            </>
+          ) : (
+            <>
+              <Button asChild variant="ghost">
+                <Link to="/auth">Log in</Link>
+              </Button>
+              <Button asChild variant="hero">
+                <Link to="/ai-planner">Plan my trip</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         <button
           type="button"
-          className="grid size-10 place-items-center rounded-lg border border-border text-foreground md:hidden"
+          className="grid size-10 place-items-center rounded-lg border border-border text-foreground lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
@@ -54,7 +90,7 @@ export function Navbar() {
       </div>
 
       {open ? (
-        <div className="border-t border-border bg-surface md:hidden">
+        <div className="border-t border-border bg-surface lg:hidden">
           <nav aria-label="Mobile" className="container-page flex flex-col py-3">
             {NAV_LINKS.map((link) => (
               <Link
@@ -67,6 +103,28 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <span className="mt-2 border-t border-border pt-2" />
+            {user ? (
+              accountLinks.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base font-medium text-foreground"
+                  activeProps={{ className: "text-primary" }}
+                >
+                  {link.label}
+                </Link>
+              ))
+            ) : (
+              <Link
+                to="/auth"
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-3 text-base font-semibold text-primary"
+              >
+                Log in or register
+              </Link>
+            )}
           </nav>
         </div>
       ) : null}

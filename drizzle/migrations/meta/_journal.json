@@ -15,6 +15,13 @@
       "when": 1789750215159,
       "tag": "0001_unique_images_and_famous_destinations",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789750943590,
+      "tag": "0002_paryatak_core_schema",
+      "breakpoints": true
     }
   ]
 }

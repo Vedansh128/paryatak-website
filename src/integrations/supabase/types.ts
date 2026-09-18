@@ -14,6 +14,129 @@ export type Database = {
   }
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          amount: number
+          business_id: string
+          contact_name: string
+          created_at: string
+          experience_id: string
+          id: string
+          number_of_people: number
+          special_request: string
+          status: string
+          user_id: string
+          visit_date: string
+        }
+        Insert: {
+          amount?: number
+          business_id: string
+          contact_name?: string
+          created_at?: string
+          experience_id: string
+          id?: string
+          number_of_people?: number
+          special_request?: string
+          status?: string
+          user_id: string
+          visit_date: string
+        }
+        Update: {
+          amount?: number
+          business_id?: string
+          contact_name?: string
+          created_at?: string
+          experience_id?: string
+          id?: string
+          number_of_people?: number
+          special_request?: string
+          status?: string
+          user_id?: string
+          visit_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bookings_experience_id_fkey"
+            columns: ["experience_id"]
+            isOneToOne: false
+            referencedRelation: "experiences"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      businesses: {
+        Row: {
+          address: string
+          category: string
+          city: string
+          created_at: string
+          description: string
+          destination_slug: string | null
+          id: string
+          image: string
+          lat: number | null
+          lng: number | null
+          name: string
+          owner_id: string | null
+          phone: string
+          price_range: string
+          profile_views: number
+          rating: number
+          services: string[]
+          state: string
+          verification_status: string
+        }
+        Insert: {
+          address?: string
+          category: string
+          city: string
+          created_at?: string
+          description?: string
+          destination_slug?: string | null
+          id?: string
+          image?: string
+          lat?: number | null
+          lng?: number | null
+          name: string
+          owner_id?: string | null
+          phone?: string
+          price_range?: string
+          profile_views?: number
+          rating?: number
+          services?: string[]
+          state: string
+          verification_status?: string
+        }
+        Update: {
+          address?: string
+          category?: string
+          city?: string
+          created_at?: string
+          description?: string
+          destination_slug?: string | null
+          id?: string
+          image?: string
+          lat?: number | null
+          lng?: number | null
+          name?: string
+          owner_id?: string | null
+          phone?: string
+          price_range?: string
+          profile_views?: number
+          rating?: number
+          services?: string[]
+          state?: string
+          verification_status?: string
+        }
+        Relationships: []
+      }
       destinations: {
         Row: {
           best_time: string
@@ -101,15 +224,314 @@ export type Database = {
         }
         Relationships: []
       }
+      emergency_contacts: {
+        Row: {
+          child_helpline: string | null
+          created_at: string
+          destination_name: string
+          destination_slug: string
+          disaster_management: string | null
+          fire: string | null
+          hospital: string | null
+          id: string
+          is_verified: boolean
+          police: string | null
+          state: string
+          tourist_assistance: string | null
+          women_helpline: string | null
+        }
+        Insert: {
+          child_helpline?: string | null
+          created_at?: string
+          destination_name: string
+          destination_slug: string
+          disaster_management?: string | null
+          fire?: string | null
+          hospital?: string | null
+          id?: string
+          is_verified?: boolean
+          police?: string | null
+          state?: string
+          tourist_assistance?: string | null
+          women_helpline?: string | null
+        }
+        Update: {
+          child_helpline?: string | null
+          created_at?: string
+          destination_name?: string
+          destination_slug?: string
+          disaster_management?: string | null
+          fire?: string | null
+          hospital?: string | null
+          id?: string
+          is_verified?: boolean
+          police?: string | null
+          state?: string
+          tourist_assistance?: string | null
+          women_helpline?: string | null
+        }
+        Relationships: []
+      }
+      experiences: {
+        Row: {
+          availability: string
+          business_id: string
+          category: string
+          created_at: string
+          description: string
+          destination_slug: string | null
+          duration: string
+          id: string
+          image: string
+          is_active: boolean
+          lat: number | null
+          lng: number | null
+          location: string
+          name: string
+          price: number
+          rating: number
+        }
+        Insert: {
+          availability?: string
+          business_id: string
+          category: string
+          created_at?: string
+          description?: string
+          destination_slug?: string | null
+          duration?: string
+          id?: string
+          image?: string
+          is_active?: boolean
+          lat?: number | null
+          lng?: number | null
+          location?: string
+          name: string
+          price?: number
+          rating?: number
+        }
+        Update: {
+          availability?: string
+          business_id?: string
+          category?: string
+          created_at?: string
+          description?: string
+          destination_slug?: string | null
+          duration?: string
+          id?: string
+          image?: string
+          is_active?: boolean
+          lat?: number | null
+          lng?: number | null
+          location?: string
+          name?: string
+          price?: number
+          rating?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experiences_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      favorites: {
+        Row: {
+          created_at: string
+          id: string
+          item_key: string
+          item_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          item_key: string
+          item_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_key?: string
+          item_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          home_city: string | null
+          id: string
+          interests: string[]
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          home_city?: string | null
+          id: string
+          interests?: string[]
+          name?: string
+        }
+        Update: {
+          created_at?: string
+          home_city?: string | null
+          id?: string
+          interests?: string[]
+          name?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          author_name: string
+          business_id: string | null
+          comment: string
+          created_at: string
+          destination_slug: string | null
+          experience_id: string | null
+          id: string
+          rating: number
+          user_id: string
+        }
+        Insert: {
+          author_name?: string
+          business_id?: string | null
+          comment?: string
+          created_at?: string
+          destination_slug?: string | null
+          experience_id?: string | null
+          id?: string
+          rating: number
+          user_id: string
+        }
+        Update: {
+          author_name?: string
+          business_id?: string | null
+          comment?: string
+          created_at?: string
+          destination_slug?: string | null
+          experience_id?: string | null
+          id?: string
+          rating?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_experience_id_fkey"
+            columns: ["experience_id"]
+            isOneToOne: false
+            referencedRelation: "experiences"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trips: {
+        Row: {
+          budget: number
+          cost_breakdown: Json
+          created_at: string
+          crowd_preference: string
+          days: number
+          destination_name: string
+          destination_slug: string
+          end_date: string | null
+          estimated_cost: number
+          id: string
+          interests: string[]
+          itinerary: Json
+          source: string
+          start_date: string | null
+          travel_style: string
+          travelers: number
+          user_id: string
+        }
+        Insert: {
+          budget?: number
+          cost_breakdown?: Json
+          created_at?: string
+          crowd_preference?: string
+          days?: number
+          destination_name: string
+          destination_slug: string
+          end_date?: string | null
+          estimated_cost?: number
+          id?: string
+          interests?: string[]
+          itinerary?: Json
+          source?: string
+          start_date?: string | null
+          travel_style?: string
+          travelers?: number
+          user_id: string
+        }
+        Update: {
+          budget?: number
+          cost_breakdown?: Json
+          created_at?: string
+          crowd_preference?: string
+          days?: number
+          destination_name?: string
+          destination_slug?: string
+          end_date?: string | null
+          estimated_cost?: number
+          id?: string
+          interests?: string[]
+          itinerary?: Json
+          source?: string
+          start_date?: string | null
+          travel_style?: string
+          travelers?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "tourist" | "business" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -236,6 +658,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["tourist", "business", "admin"],
+    },
   },
 } as const
