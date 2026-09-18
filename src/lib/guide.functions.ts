@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { supabaseEnv } from "./supabase-env";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -70,10 +71,7 @@ export const askLocalGuide = createServerFn({ method: "POST" })
     question: String(input.question ?? "").slice(0, 600),
   }))
   .handler(async ({ data }): Promise<GuideReply> => {
-    const { data: rows } = await publicClient(
-      process.env["SUPABASE_URL"],
-      process.env["SUPABASE_PUBLISHABLE_KEY"],
-    )
+    const { data: rows } = await publicClient(supabaseEnv().url, supabaseEnv().key)
       .from("destinations")
       .select("*")
       .order("popularity", { ascending: false });
