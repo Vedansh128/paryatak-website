@@ -16,6 +16,7 @@ export function DestinationCard({ destination }: { destination: Destination }) {
             src={destination.image}
             alt={`${destination.name}, ${destination.state}`}
             loading="lazy"
+            decoding="async"
             width={1024}
             height={768}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"

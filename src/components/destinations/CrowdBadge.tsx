@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const TONES: Record<string, string> = {
   Low: "bg-success/12 text-success",
-  Moderate: "bg-accent/18 text-accent-foreground",
+  Moderate: "bg-accent/18 text-accent",
   High: "bg-destructive/12 text-destructive",
 };
 

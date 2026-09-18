@@ -34,3 +34,8 @@
 
 ## Demo logins (development only)
 tourist@paryatak.demo / business@paryatak.demo / admin@paryatak.demo — Password123!
+
+## Phase 6 — Chat widget & performance (done)
+- Floating chat assistant fixed on every page, opens in-site panel (iframe loads only on open)
+- Moderate crowd badge now uses readable amber text
+- Destination and hero photos recompressed (5.9MB → 3.5MB), hero preloaded, images lazy/async
