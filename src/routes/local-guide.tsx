@@ -36,6 +36,11 @@ const SAMPLES = [
 
 type Message = { role: "user" | "guide"; text: string; source?: "ai" | "database" };
 
+/** Chat bubbles are plain text, so drop markdown emphasis markers. */
+function plainText(text: string) {
+  return text.replace(/\*\*/g, "").replace(/(^|\n)[*-]\s+/g, "$1• ");
+}
+
 function LocalGuide() {
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -114,7 +119,7 @@ function LocalGuide() {
                     : "bg-muted/60 text-foreground"
                 }`}
               >
-                <p className="whitespace-pre-line">{message.text}</p>
+                <p className="whitespace-pre-line">{plainText(message.text)}</p>
                 {message.source === "database" ? (
                   <p className="mt-2 text-xs text-muted-foreground">
                     Answered from PARYATAK's destination database.
