@@ -107,7 +107,7 @@ function AuthPage() {
   return (
     <div className="container-page grid gap-10 py-16 lg:grid-cols-2">
       <div className="max-w-md">
-        <span className="grid size-11 place-items-center rounded-xl gradient-brand text-primary-foreground">
+        <span className="grid size-11 place-items-center rounded-xl gradient-brand">
           <Compass className="size-6" aria-hidden="true" />
         </span>
         <h1 className="mt-5 text-4xl font-extrabold">

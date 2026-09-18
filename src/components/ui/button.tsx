@@ -13,7 +13,7 @@ const buttonVariants = cva(
         hero: "bg-primary text-primary-foreground shadow-lift hover:bg-primary/90 hover:-translate-y-0.5 transition-all",
         accent: "bg-accent text-accent-foreground shadow hover:bg-accent/90",
         onDark:
-          "border border-primary-foreground/40 bg-primary-foreground/10 text-primary-foreground backdrop-blur-md hover:bg-primary-foreground/20",
+          "border border-ink-foreground/35 bg-ink-foreground/10 text-ink-foreground backdrop-blur-md hover:bg-ink-foreground/20",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
