@@ -21,6 +21,11 @@
 - Itinerary variety: per-slot notes, free hidden gems cost ₹0
 - Admin verification table sorts pending first
 
+## Phase 5 — Theme controls (done)
+- Teal-and-amber opening glow shared across every page
+- Brighter PARYATAK compass mark and wordmark
+- Persistent light/dark theme switch in desktop and mobile navigation
+
 ## Verified end to end (Playwright)
 - Tourist: plan Jaipur 4 days / 3 travellers / ₹15,000 → itinerary + budget → save → My Trips
 - Booking: tourist requests Old City Heritage Walk → host sees Pending → Accept → Accepted

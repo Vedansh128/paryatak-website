@@ -16,7 +16,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-const themeScript = `try{var t=localStorage.getItem('paryatak-theme');var c=t==='light'?'light':'dark';document.documentElement.classList.add(c);document.documentElement.style.colorScheme=c}catch(e){document.documentElement.classList.add('dark')}`;
+const themeScript = `try{var t=localStorage.getItem('paryatak-theme');var c=t==='light'?'light':'dark';document.documentElement.classList.remove('dark','light');document.documentElement.classList.add(c);document.documentElement.style.colorScheme=c}catch(e){document.documentElement.classList.add('dark')}`;
 
 function NotFoundComponent() {
   return (
@@ -118,7 +118,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <HeadContent />
