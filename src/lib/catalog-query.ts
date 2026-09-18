@@ -1,35 +1,27 @@
 import { queryOptions } from "@tanstack/react-query";
-import {
-  listBusinesses,
-  listEmergencyContacts,
-  listExperiences,
-  listReviews,
-} from "./catalog.functions";
+import { businesses } from "@/data/businesses";
+import { experiences } from "@/data/experiences";
+import { emergencyContacts } from "@/data/emergency-contacts";
 
-export type { Business, Experience, EmergencyContact, Review } from "./catalog.functions";
+export type { Business, Experience, EmergencyContact } from "@/data/types";
 
 export const experiencesQuery = queryOptions({
   queryKey: ["experiences"],
-  queryFn: () => listExperiences(),
-  staleTime: 60_000,
+  queryFn: async () => [...experiences].sort((a, b) => b.rating - a.rating),
+  staleTime: Infinity,
 });
 
 export const businessesQuery = queryOptions({
   queryKey: ["businesses"],
-  queryFn: () => listBusinesses(),
-  staleTime: 60_000,
+  queryFn: async () => [...businesses].sort((a, b) => b.rating - a.rating),
+  staleTime: Infinity,
 });
 
 export const emergencyQuery = queryOptions({
   queryKey: ["emergency"],
-  queryFn: () => listEmergencyContacts(),
-  staleTime: 300_000,
-});
-
-export const reviewsQuery = queryOptions({
-  queryKey: ["reviews"],
-  queryFn: () => listReviews(),
-  staleTime: 30_000,
+  queryFn: async () =>
+    [...emergencyContacts].sort((a, b) => a.destination_name.localeCompare(b.destination_name)),
+  staleTime: Infinity,
 });
 
 export const EXPERIENCE_CATEGORIES = [
