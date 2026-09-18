@@ -173,7 +173,13 @@ function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {allBusinesses.map((business) => (
+                {[...allBusinesses]
+                  .sort((a, b) => {
+                    const rank = (status: string) =>
+                      status === "Pending" ? 0 : status === "Rejected" ? 1 : 2;
+                    return rank(a.verification_status) - rank(b.verification_status);
+                  })
+                  .map((business) => (
                   <tr key={business.id}>
                     <td className="p-4 font-semibold">{business.name}</td>
                     <td className="p-4 text-muted-foreground">
