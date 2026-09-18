@@ -36,6 +36,7 @@ export const Route = createFileRoute("/")({
           "Discover destinations, find less-crowded places and support local tourism businesses across India.",
       },
     ],
+    links: [{ rel: "preload", as: "image", href: "/images/hero.jpg", fetchpriority: "high" }],
   }),
   component: Home,
 });
@@ -88,6 +89,8 @@ function Home() {
           alt="Indian heritage palace beside a lake at golden hour"
           width={1920}
           height={1088}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 -z-20 size-full object-cover opacity-25"
         />
         <div className="absolute inset-0 -z-10 bg-background/80" />
