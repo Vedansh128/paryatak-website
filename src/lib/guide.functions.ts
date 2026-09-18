@@ -6,9 +6,10 @@ type DestinationRow = Database["public"]["Tables"]["destinations"]["Row"];
 
 export type GuideReply = { answer: string; source: "ai" | "database" };
 
-function publicClient() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+function publicClient(url: string | undefined, key: string | undefined) {
+  if (!url || !key) {
+    throw new Error("PARYATAK cloud data is temporarily unavailable. Please try again shortly.");
+  }
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
@@ -69,7 +70,10 @@ export const askLocalGuide = createServerFn({ method: "POST" })
     question: String(input.question ?? "").slice(0, 600),
   }))
   .handler(async ({ data }): Promise<GuideReply> => {
-    const { data: rows } = await publicClient()
+    const { data: rows } = await publicClient(
+      process.env["SUPABASE_URL"],
+      process.env["SUPABASE_PUBLISHABLE_KEY"],
+    )
       .from("destinations")
       .select("*")
       .order("popularity", { ascending: false });

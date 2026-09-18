@@ -19,9 +19,10 @@ function optimizedDestination(row: Destination): Destination {
   };
 }
 
-function publicClient() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+function publicClient(url: string | undefined, key: string | undefined) {
+  if (!url || !key) {
+    throw new Error("PARYATAK cloud data is temporarily unavailable. Please try again shortly.");
+  }
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
@@ -43,7 +44,10 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(async 
     return destinationCache.rows;
   }
 
-  const { data, error } = await publicClient()
+  const { data, error } = await publicClient(
+    process.env["SUPABASE_URL"],
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  )
     .from("destinations")
     .select(SELECT_COLUMNS)
     .order("popularity", { ascending: false });
@@ -58,7 +62,10 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(async 
 export const getDestination = createServerFn({ method: "GET" })
   .inputValidator((input: { slug: string }) => ({ slug: String(input.slug) }))
   .handler(async ({ data }) => {
-    const { data: rows, error } = await publicClient()
+    const { data: rows, error } = await publicClient(
+      process.env["SUPABASE_URL"],
+      process.env["SUPABASE_PUBLISHABLE_KEY"],
+    )
       .from("destinations")
       .select(SELECT_COLUMNS)
       .eq("slug", data.slug)

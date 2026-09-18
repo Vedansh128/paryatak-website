@@ -7,9 +7,10 @@ export type Experience = Database["public"]["Tables"]["experiences"]["Row"];
 export type EmergencyContact = Database["public"]["Tables"]["emergency_contacts"]["Row"];
 export type Review = Database["public"]["Tables"]["reviews"]["Row"];
 
-function publicClient() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+function publicClient(url: string | undefined, key: string | undefined) {
+  if (!url || !key) {
+    throw new Error("PARYATAK cloud data is temporarily unavailable. Please try again shortly.");
+  }
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
@@ -26,7 +27,10 @@ function publicClient() {
 }
 
 export const listExperiences = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient()
+  const { data, error } = await publicClient(
+    process.env["SUPABASE_URL"],
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  )
     .from("experiences")
     .select("*")
     .eq("is_active", true)
@@ -36,7 +40,10 @@ export const listExperiences = createServerFn({ method: "GET" }).handler(async (
 });
 
 export const listBusinesses = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient()
+  const { data, error } = await publicClient(
+    process.env["SUPABASE_URL"],
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  )
     .from("businesses")
     .select("*")
     .order("rating", { ascending: false });
@@ -45,7 +52,10 @@ export const listBusinesses = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const listEmergencyContacts = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient()
+  const { data, error } = await publicClient(
+    process.env["SUPABASE_URL"],
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  )
     .from("emergency_contacts")
     .select("*")
     .order("destination_name", { ascending: true });
@@ -54,7 +64,10 @@ export const listEmergencyContacts = createServerFn({ method: "GET" }).handler(a
 });
 
 export const listReviews = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient()
+  const { data, error } = await publicClient(
+    process.env["SUPABASE_URL"],
+    process.env["SUPABASE_PUBLISHABLE_KEY"],
+  )
     .from("reviews")
     .select("*")
     .order("created_at", { ascending: false });
