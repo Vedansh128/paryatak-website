@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { supabaseEnv } from "./supabase-env";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -44,10 +45,7 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(async 
     return destinationCache.rows;
   }
 
-  const { data, error } = await publicClient(
-    process.env["SUPABASE_URL"],
-    process.env["SUPABASE_PUBLISHABLE_KEY"],
-  )
+  const { data, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
     .from("destinations")
     .select(SELECT_COLUMNS)
     .order("popularity", { ascending: false });
@@ -62,10 +60,7 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(async 
 export const getDestination = createServerFn({ method: "GET" })
   .inputValidator((input: { slug: string }) => ({ slug: String(input.slug) }))
   .handler(async ({ data }) => {
-    const { data: rows, error } = await publicClient(
-      process.env["SUPABASE_URL"],
-      process.env["SUPABASE_PUBLISHABLE_KEY"],
-    )
+    const { data: rows, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
       .from("destinations")
       .select(SELECT_COLUMNS)
       .eq("slug", data.slug)

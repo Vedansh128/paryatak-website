@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { supabaseEnv } from "./supabase-env";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -27,10 +28,7 @@ function publicClient(url: string | undefined, key: string | undefined) {
 }
 
 export const listExperiences = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient(
-    process.env["SUPABASE_URL"],
-    process.env["SUPABASE_PUBLISHABLE_KEY"],
-  )
+  const { data, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
     .from("experiences")
     .select("*")
     .eq("is_active", true)
@@ -40,10 +38,7 @@ export const listExperiences = createServerFn({ method: "GET" }).handler(async (
 });
 
 export const listBusinesses = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient(
-    process.env["SUPABASE_URL"],
-    process.env["SUPABASE_PUBLISHABLE_KEY"],
-  )
+  const { data, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
     .from("businesses")
     .select("*")
     .order("rating", { ascending: false });
@@ -52,10 +47,7 @@ export const listBusinesses = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const listEmergencyContacts = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient(
-    process.env["SUPABASE_URL"],
-    process.env["SUPABASE_PUBLISHABLE_KEY"],
-  )
+  const { data, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
     .from("emergency_contacts")
     .select("*")
     .order("destination_name", { ascending: true });
@@ -64,10 +56,7 @@ export const listEmergencyContacts = createServerFn({ method: "GET" }).handler(a
 });
 
 export const listReviews = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicClient(
-    process.env["SUPABASE_URL"],
-    process.env["SUPABASE_PUBLISHABLE_KEY"],
-  )
+  const { data, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
     .from("reviews")
     .select("*")
     .order("created_at", { ascending: false });

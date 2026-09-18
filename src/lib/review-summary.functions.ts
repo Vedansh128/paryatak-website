@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { supabaseEnv } from "./supabase-env";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -136,10 +137,7 @@ export const getReviewSummary = createServerFn({ method: "GET" })
     name: String(input.name).slice(0, 120),
   }))
   .handler(async ({ data }): Promise<ReviewSummary> => {
-    const { data: rows, error } = await publicClient(
-      process.env["SUPABASE_URL"],
-      process.env["SUPABASE_PUBLISHABLE_KEY"],
-    )
+    const { data: rows, error } = await publicClient(supabaseEnv().url, supabaseEnv().key)
       .from("reviews")
       .select("*")
       .eq("destination_slug", data.slug)
