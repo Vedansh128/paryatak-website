@@ -1,40 +1,17 @@
 import { queryOptions } from "@tanstack/react-query";
-import { destinations } from "@/data/destinations";
-import type { Destination } from "@/data/types";
-
-/** Serve the smaller WebP copy of each built-in photo when one exists. */
-function optimized(row: Destination): Destination {
-  return {
-    ...row,
-    image: row.image.startsWith("/images/destinations/")
-      ? row.image.replace(/\.jpe?g$/i, ".webp")
-      : row.image,
-  };
-}
-
-const ALL: Destination[] = [...destinations]
-  .sort((a, b) => b.popularity - a.popularity)
-  .map(optimized);
-
-export function listDestinations(): Destination[] {
-  return ALL;
-}
-
-export function getDestination(slug: string): Destination | null {
-  return ALL.find((row) => row.slug === slug) ?? null;
-}
+import { getDestination, listDestinations, type Destination } from "./destinations.functions";
 
 export const destinationsQuery = queryOptions({
   queryKey: ["destinations"],
-  queryFn: async () => listDestinations(),
-  staleTime: Infinity,
+  queryFn: () => listDestinations(),
+  staleTime: 5 * 60 * 1000,
 });
 
 export const destinationQuery = (slug: string) =>
   queryOptions({
     queryKey: ["destination", slug],
-    queryFn: async () => getDestination(slug),
-    staleTime: Infinity,
+    queryFn: () => getDestination({ data: { slug } }),
+    staleTime: 5 * 60 * 1000,
   });
 
 export const CATEGORIES = [

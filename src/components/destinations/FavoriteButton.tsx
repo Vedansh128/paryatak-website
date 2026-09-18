@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
 import { useFavorites, type FavoriteType } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +14,8 @@ export function FavoriteButton({
   label: string;
   className?: string;
 }) {
-  const { isFavorite, toggle } = useFavorites();
+  const { isFavorite, toggle, signedIn } = useFavorites();
+  const navigate = useNavigate();
   const active = isFavorite(type, itemKey);
 
   return (
@@ -24,6 +26,10 @@ export function FavoriteButton({
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
+        if (!signedIn) {
+          navigate({ to: "/auth" });
+          return;
+        }
         toggle(type, itemKey);
       }}
       className={cn(
