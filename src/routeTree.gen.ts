@@ -10,13 +10,51 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AiPlannerRouteImport } from './routes/ai-planner'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as EmergencyRouteImport } from './routes/emergency'
+import { Route as ExperiencesRouteImport } from './routes/experiences'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HiddenGemsRouteImport } from './routes/hidden-gems'
+import { Route as LocalGuideRouteImport } from './routes/local-guide'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedBusinessRouteImport } from './routes/_authenticated/business'
+import { Route as AuthenticatedFavoritesRouteImport } from './routes/_authenticated/favorites'
+import { Route as AuthenticatedMyTripsRouteImport } from './routes/_authenticated/my-trips'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as DestinationSlugRouteImport } from './routes/destination.$slug'
+import { Route as ExperienceIdRouteImport } from './routes/experience.$id'
+import { Route as AuthenticatedTripIdRouteImport } from './routes/_authenticated/trip.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiPlannerRoute = AiPlannerRouteImport.update({
+  id: '/ai-planner',
+  path: '/ai-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmergencyRoute = EmergencyRouteImport.update({
+  id: '/emergency',
+  path: '/emergency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperiencesRoute = ExperiencesRouteImport.update({
+  id: '/experiences',
+  path: '/experiences',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -29,44 +67,190 @@ const HiddenGemsRoute = HiddenGemsRouteImport.update({
   path: '/hidden-gems',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocalGuideRoute = LocalGuideRouteImport.update({
+  id: '/local-guide',
+  path: '/local-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBusinessRoute = AuthenticatedBusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFavoritesRoute = AuthenticatedFavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyTripsRoute = AuthenticatedMyTripsRouteImport.update({
+  id: '/my-trips',
+  path: '/my-trips',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const DestinationSlugRoute = DestinationSlugRouteImport.update({
   id: '/destination/$slug',
   path: '/destination/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExperienceIdRoute = ExperienceIdRouteImport.update({
+  id: '/experience/$id',
+  path: '/experience/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedTripIdRoute = AuthenticatedTripIdRouteImport.update({
+  id: '/trip/$id',
+  path: '/trip/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-planner': typeof AiPlannerRoute
+  '/auth': typeof AuthRoute
+  '/emergency': typeof EmergencyRoute
+  '/experiences': typeof ExperiencesRoute
   '/explore': typeof ExploreRoute
   '/hidden-gems': typeof HiddenGemsRoute
+  '/local-guide': typeof LocalGuideRoute
+  '/map': typeof MapRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/business': typeof AuthenticatedBusinessRoute
+  '/favorites': typeof AuthenticatedFavoritesRoute
+  '/my-trips': typeof AuthenticatedMyTripsRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/destination/$slug': typeof DestinationSlugRoute
+  '/experience/$id': typeof ExperienceIdRoute
+  '/trip/$id': typeof AuthenticatedTripIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-planner': typeof AiPlannerRoute
+  '/auth': typeof AuthRoute
+  '/emergency': typeof EmergencyRoute
+  '/experiences': typeof ExperiencesRoute
   '/explore': typeof ExploreRoute
   '/hidden-gems': typeof HiddenGemsRoute
+  '/local-guide': typeof LocalGuideRoute
+  '/map': typeof MapRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/business': typeof AuthenticatedBusinessRoute
+  '/favorites': typeof AuthenticatedFavoritesRoute
+  '/my-trips': typeof AuthenticatedMyTripsRoute
+  '/profile': typeof AuthenticatedProfileRoute
   '/destination/$slug': typeof DestinationSlugRoute
+  '/experience/$id': typeof ExperienceIdRoute
+  '/trip/$id': typeof AuthenticatedTripIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/ai-planner': typeof AiPlannerRoute
+  '/auth': typeof AuthRoute
+  '/emergency': typeof EmergencyRoute
+  '/experiences': typeof ExperiencesRoute
   '/explore': typeof ExploreRoute
   '/hidden-gems': typeof HiddenGemsRoute
+  '/local-guide': typeof LocalGuideRoute
+  '/map': typeof MapRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/business': typeof AuthenticatedBusinessRoute
+  '/_authenticated/favorites': typeof AuthenticatedFavoritesRoute
+  '/_authenticated/my-trips': typeof AuthenticatedMyTripsRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/destination/$slug': typeof DestinationSlugRoute
+  '/experience/$id': typeof ExperienceIdRoute
+  '/_authenticated/trip/$id': typeof AuthenticatedTripIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explore' | '/hidden-gems' | '/destination/$slug'
+  fullPaths:
+    | '/'
+    | '/ai-planner'
+    | '/auth'
+    | '/emergency'
+    | '/experiences'
+    | '/explore'
+    | '/hidden-gems'
+    | '/local-guide'
+    | '/map'
+    | '/admin'
+    | '/business'
+    | '/favorites'
+    | '/my-trips'
+    | '/profile'
+    | '/destination/$slug'
+    | '/experience/$id'
+    | '/trip/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explore' | '/hidden-gems' | '/destination/$slug'
-  id: '__root__' | '/' | '/explore' | '/hidden-gems' | '/destination/$slug'
+  to:
+    | '/'
+    | '/ai-planner'
+    | '/auth'
+    | '/emergency'
+    | '/experiences'
+    | '/explore'
+    | '/hidden-gems'
+    | '/local-guide'
+    | '/map'
+    | '/admin'
+    | '/business'
+    | '/favorites'
+    | '/my-trips'
+    | '/profile'
+    | '/destination/$slug'
+    | '/experience/$id'
+    | '/trip/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/ai-planner'
+    | '/auth'
+    | '/emergency'
+    | '/experiences'
+    | '/explore'
+    | '/hidden-gems'
+    | '/local-guide'
+    | '/map'
+    | '/_authenticated/admin'
+    | '/_authenticated/business'
+    | '/_authenticated/favorites'
+    | '/_authenticated/my-trips'
+    | '/_authenticated/profile'
+    | '/destination/$slug'
+    | '/experience/$id'
+    | '/_authenticated/trip/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AiPlannerRoute: typeof AiPlannerRoute
+  AuthRoute: typeof AuthRoute
+  EmergencyRoute: typeof EmergencyRoute
+  ExperiencesRoute: typeof ExperiencesRoute
   ExploreRoute: typeof ExploreRoute
   HiddenGemsRoute: typeof HiddenGemsRoute
+  LocalGuideRoute: typeof LocalGuideRoute
+  MapRoute: typeof MapRoute
   DestinationSlugRoute: typeof DestinationSlugRoute
+  ExperienceIdRoute: typeof ExperienceIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +260,41 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-planner': {
+      id: '/ai-planner'
+      path: '/ai-planner'
+      fullPath: '/ai-planner'
+      preLoaderRoute: typeof AiPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emergency': {
+      id: '/emergency'
+      path: '/emergency'
+      fullPath: '/emergency'
+      preLoaderRoute: typeof EmergencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiences': {
+      id: '/experiences'
+      path: '/experiences'
+      fullPath: '/experiences'
+      preLoaderRoute: typeof ExperiencesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -92,6 +311,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiddenGemsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/local-guide': {
+      id: '/local-guide'
+      path: '/local-guide'
+      fullPath: '/local-guide'
+      preLoaderRoute: typeof LocalGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/business': {
+      id: '/_authenticated/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof AuthenticatedBusinessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/favorites': {
+      id: '/_authenticated/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof AuthenticatedFavoritesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-trips': {
+      id: '/_authenticated/my-trips'
+      path: '/my-trips'
+      fullPath: '/my-trips'
+      preLoaderRoute: typeof AuthenticatedMyTripsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/destination/$slug': {
       id: '/destination/$slug'
       path: '/destination/$slug'
@@ -99,14 +367,57 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/experience/$id': {
+      id: '/experience/$id'
+      path: '/experience/$id'
+      fullPath: '/experience/$id'
+      preLoaderRoute: typeof ExperienceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/trip/$id': {
+      id: '/_authenticated/trip/$id'
+      path: '/trip/$id'
+      fullPath: '/trip/$id'
+      preLoaderRoute: typeof AuthenticatedTripIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedBusinessRoute: typeof AuthenticatedBusinessRoute
+  AuthenticatedFavoritesRoute: typeof AuthenticatedFavoritesRoute
+  AuthenticatedMyTripsRoute: typeof AuthenticatedMyTripsRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedTripIdRoute: typeof AuthenticatedTripIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedBusinessRoute: AuthenticatedBusinessRoute,
+  AuthenticatedFavoritesRoute: AuthenticatedFavoritesRoute,
+  AuthenticatedMyTripsRoute: AuthenticatedMyTripsRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedTripIdRoute: AuthenticatedTripIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AiPlannerRoute: AiPlannerRoute,
+  AuthRoute: AuthRoute,
+  EmergencyRoute: EmergencyRoute,
+  ExperiencesRoute: ExperiencesRoute,
   ExploreRoute: ExploreRoute,
   HiddenGemsRoute: HiddenGemsRoute,
+  LocalGuideRoute: LocalGuideRoute,
+  MapRoute: MapRoute,
   DestinationSlugRoute: DestinationSlugRoute,
+  ExperienceIdRoute: ExperienceIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

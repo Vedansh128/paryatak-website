@@ -1,20 +1,27 @@
 # PARYATAK roadmap
 
-## Phase 1 — Foundation (in progress)
+## Phase 1 — Foundation
 - [x] Backend enabled, destinations table + seed data
 - [x] Design system (teal/amber, Plus Jakarta Sans)
 - [x] Unique realistic photo for every destination and hidden gem (no repeats)
-- [x] Add more famous destinations (Varanasi, Goa, Udaipur, Rishikesh, Amritsar, Jaisalmer, Leh, Darjeeling, Mysuru, Kochi)
-- [x] Navbar + footer, home page (hero, popular destinations, hidden gems, how it works, local tourism, CTA)
-- [x] Explore page with search, filters, sorting
-- [x] Destination detail page
-- [x] Hidden gems page
+- [x] Famous destinations added (Varanasi, Goa, Udaipur, Rishikesh, Amritsar, Jaisalmer, Leh, Darjeeling, Mysuru, Kochi)
+- [x] Navbar + footer, home page, explore, destination detail, hidden gems
 
 ## Phase 2 — Accounts & planning
-- [ ] Login/register with roles (tourist, business owner, admin)
-- [ ] AI trip planner + budget planner, My Trips, favorites
-- [ ] AI local guide chat, weather, emergency contacts
+- [x] Login/register with roles (tourist, business owner, admin) + protected routes
+- [x] AI trip planner + deterministic budget planner, My Trips, favourites
+- [x] Local guide chat (AI with database fallback), weather (live key or demo), emergency contacts
+- [x] Profile editing
 
 ## Phase 3 — Marketplace & dashboards
-- [ ] Experiences + booking requests
-- [ ] Business dashboard, admin dashboard, reviews
+- [x] Experiences, experience detail, booking requests, gated reviews
+- [x] Business dashboard (listing CRUD, accept/reject bookings, stats)
+- [x] Admin dashboard (statistics, business verification, review moderation)
+- [x] Map page with multi-stop smart route + directions
+- [x] Demo accounts (DEVELOPMENT DEMO ACCOUNTS: tourist@/business@/admin@paryatak.demo · Password123!)
+
+## Phase 4 — Visual direction & polish
+- [ ] Review https://gemspotter-ai.lovable.app/ and align PARYATAK's look with it
+- [ ] Review summary section ("What visitors say") on destination pages
+- [ ] Weather-aware section on the home page
+- [ ] Mobile pass over dashboards and tables
