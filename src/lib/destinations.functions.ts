@@ -7,6 +7,9 @@ export type Destination = Database["public"]["Tables"]["destinations"]["Row"];
 const SELECT_COLUMNS =
   "id, slug, name, state, summary, description, image, lat, lng, categories, travel_styles, rating, estimated_cost, recommended_days, crowd_level, crowd_score, best_time, nearby_places, highlights, is_hidden_gem, near_of, distance_note, why_visit, is_free, popularity";
 
+const DESTINATION_CACHE_TTL = 30 * 60 * 1000;
+let destinationCache: { expiresAt: number; rows: Destination[] } | null = null;
+
 function publicClient() {
   const url = process.env["SUPABASE_URL"]!;
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -27,13 +30,19 @@ function publicClient() {
 
 /** All destinations and hidden gems, ordered by popularity. */
 export const listDestinations = createServerFn({ method: "GET" }).handler(async () => {
+  if (destinationCache && destinationCache.expiresAt > Date.now()) {
+    return destinationCache.rows;
+  }
+
   const { data, error } = await publicClient()
     .from("destinations")
     .select(SELECT_COLUMNS)
     .order("popularity", { ascending: false });
 
   if (error) throw new Error(error.message);
-  return (data ?? []) as Destination[];
+  const rows = (data ?? []) as Destination[];
+  destinationCache = { expiresAt: Date.now() + DESTINATION_CACHE_TTL, rows };
+  return rows;
 });
 
 /** A single destination by slug, or null when it does not exist. */
