@@ -390,10 +390,10 @@ function Home() {
 
       {/* Final CTA */}
       <section className="container-page py-20">
-        <div className="rounded-3xl gradient-brand px-8 py-14 text-center text-primary-foreground shadow-lift">
-          <Compass className="mx-auto size-8" aria-hidden="true" />
-          <h2 className="mt-4 text-3xl font-extrabold">Start with one destination</h2>
-          <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">
+        <div className="rounded-3xl gradient-brand px-6 py-12 text-center shadow-lift sm:px-10 sm:py-16">
+          <Compass className="mx-auto size-8 text-ink-foreground" aria-hidden="true" />
+          <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">Start with one destination</h2>
+          <p className="mx-auto mt-3 max-w-xl text-ink-foreground/85">
             Browse {destinations.length} destinations and hidden gems across India, with crowd
             levels, costs and the best time to visit.
           </p>
