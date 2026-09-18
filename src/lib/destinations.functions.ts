@@ -10,6 +10,15 @@ const SELECT_COLUMNS =
 const DESTINATION_CACHE_TTL = 30 * 60 * 1000;
 let destinationCache: { expiresAt: number; rows: Destination[] } | null = null;
 
+function optimizedDestination(row: Destination): Destination {
+  return {
+    ...row,
+    image: row.image.startsWith("/images/destinations/")
+      ? row.image.replace(/\.jpe?g$/i, ".webp")
+      : row.image,
+  };
+}
+
 function publicClient() {
   const url = process.env["SUPABASE_URL"]!;
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -40,7 +49,7 @@ export const listDestinations = createServerFn({ method: "GET" }).handler(async 
     .order("popularity", { ascending: false });
 
   if (error) throw new Error(error.message);
-  const rows = (data ?? []) as Destination[];
+  const rows = ((data ?? []) as Destination[]).map(optimizedDestination);
   destinationCache = { expiresAt: Date.now() + DESTINATION_CACHE_TTL, rows };
   return rows;
 });
@@ -56,5 +65,6 @@ export const getDestination = createServerFn({ method: "GET" })
       .limit(1);
 
     if (error) throw new Error(error.message);
-    return ((rows?.[0] as Destination | undefined) ?? null) as Destination | null;
+    const destination = (rows?.[0] as Destination | undefined) ?? null;
+    return destination ? optimizedDestination(destination) : null;
   });

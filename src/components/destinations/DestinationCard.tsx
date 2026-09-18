@@ -17,8 +17,8 @@ export function DestinationCard({ destination }: { destination: Destination }) {
             alt={`${destination.name}, ${destination.state}`}
             loading="lazy"
             decoding="async"
-            width={1024}
-            height={768}
+            width={720}
+            height={540}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
