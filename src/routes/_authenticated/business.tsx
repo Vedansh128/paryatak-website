@@ -312,7 +312,7 @@ function BusinessDashboard() {
         <p className="text-sm text-muted-foreground">Signed in as {name || "host"}</p>
       </header>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {(
           [
             ["Listings", listings.length, null],

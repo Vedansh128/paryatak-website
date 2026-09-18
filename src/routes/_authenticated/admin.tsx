@@ -133,7 +133,7 @@ function AdminDashboard() {
       <h1 className="text-4xl font-extrabold">Admin dashboard</h1>
       <p className="mt-3 text-muted-foreground">Platform health, verification and moderation.</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
         {(
           [
             ["Destinations", destinations.filter((item) => !item.is_hidden_gem).length],
