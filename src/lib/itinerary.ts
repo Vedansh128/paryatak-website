@@ -101,14 +101,27 @@ export function buildItinerary(
       const timeSlot = SLOTS[slot % SLOTS.length]!;
       const experience = experienceNames[(dayNumber + slot) % Math.max(1, experienceNames.length)];
 
+      const isGem = gems.some((gem) => gem.name === place);
+      const freeGem = isGem && gems.some((gem) => gem.name === place && gem.is_free);
+      const slotNote =
+        slot === 0
+          ? prefersQuiet
+            ? "Start at opening hour — the quietest window of the day"
+            : "Start early and allow about two hours"
+          : slot === 1
+            ? "Good midday stop, with lunch nearby"
+            : slot === 2
+              ? "Best light of the day for photographs"
+              : "Wind down with an evening walk and local food";
+
       activities.push({
         time: timeSlot.time,
         place,
         note:
           slot === perDay - 1 && experience
             ? `${timeSlot.label}: ${experience} with a local host`
-            : `${timeSlot.label} visit — ${prefersQuiet ? "go early to avoid crowds" : "allow 1–2 hours"}`,
-        estimatedCost: Math.max(0, dailyBudget),
+            : `${timeSlot.label} — ${slotNote}`,
+        estimatedCost: freeGem ? 0 : Math.max(0, Math.round(dailyBudget * (isGem ? 0.6 : 1.2))),
       });
     }
 
