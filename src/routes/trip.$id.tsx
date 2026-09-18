@@ -4,7 +4,7 @@ import { CalendarDays, MapPin, Users, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
-import { supabase } from "@/integrations/supabase/client";
+import { getTrip } from "@/lib/local-store";
 import { formatInr } from "@/lib/destinations-query";
 import { experiencesQuery } from "@/lib/catalog-query";
 import type { CostBreakdown, ItineraryDay } from "@/lib/itinerary";
@@ -25,11 +25,7 @@ function TripDetail() {
   const { id } = Route.useParams();
   const { data: trip, isLoading } = useQuery({
     queryKey: ["trip", id],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("trips").select("*").eq("id", id).maybeSingle();
-      if (error) throw new Error(error.message);
-      return data;
-    },
+    queryFn: async () => getTrip(id),
   });
   const { data: experiences = [] } = useQuery(experiencesQuery);
 

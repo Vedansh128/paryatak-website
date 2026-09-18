@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { CalendarDays, MapPin, Trash2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { supabase } from "@/integrations/supabase/client";
+import { deleteTrip, listTrips } from "@/lib/local-store";
 import { formatInr } from "@/lib/destinations-query";
 
 export const Route = createFileRoute("/my-trips")({
@@ -22,14 +22,7 @@ export const Route = createFileRoute("/my-trips")({
 export function useTrips() {
   return useQuery({
     queryKey: ["trips"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("trips")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) throw new Error(error.message);
-      return data ?? [];
-    },
+    queryFn: async () => listTrips(),
   });
 }
 
@@ -37,12 +30,8 @@ function MyTrips() {
   const { data: trips = [], isLoading } = useTrips();
   const queryClient = useQueryClient();
 
-  async function remove(id: string) {
-    const { error } = await supabase.from("trips").delete().eq("id", id);
-    if (error) {
-      toast.error("Could not delete this trip.");
-      return;
-    }
+  function remove(id: string) {
+    deleteTrip(id);
     toast.success("Trip deleted");
     void queryClient.invalidateQueries({ queryKey: ["trips"] });
   }
@@ -52,7 +41,9 @@ function MyTrips() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl font-extrabold">My trips</h1>
-          <p className="mt-3 text-muted-foreground">Saved itineraries with their cost estimates.</p>
+          <p className="mt-3 text-muted-foreground">
+            Saved itineraries with their cost estimates, kept on this device.
+          </p>
         </div>
         <Button asChild variant="hero">
           <Link to="/ai-planner">Plan a new trip</Link>
