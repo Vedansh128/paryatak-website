@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
 import { CrowdBadge } from "@/components/destinations/CrowdBadge";
+import { WeatherPanel } from "@/components/destinations/WeatherPanel";
 import { destinationsQuery, formatInr } from "@/lib/destinations-query";
 
 export const Route = createFileRoute("/")({
@@ -75,32 +76,47 @@ function Home() {
   const popular = destinations.filter((d) => !d.is_hidden_gem).slice(0, 8);
   const gems = destinations.filter((d) => d.is_hidden_gem).slice(0, 3);
   const spotlight = popular[0];
+  const gemCount = destinations.filter((d) => d.is_hidden_gem).length;
+  const stateCount = new Set(destinations.map((d) => d.state)).size;
 
   return (
     <div>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden">
+      <section className="relative isolate overflow-hidden border-b border-border">
         <img
           src="/images/hero.jpg"
           alt="Indian heritage palace beside a lake at golden hour"
           width={1920}
           height={1088}
-          className="absolute inset-0 -z-10 size-full object-cover"
+          className="absolute inset-0 -z-20 size-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 -z-10 bg-ink/65" />
+        <div className="absolute inset-0 -z-10 bg-background/80" />
+        <div className="absolute inset-0 -z-10 hero-aura" />
         <div className="container-page py-24 md:py-32">
           <div className="max-w-2xl animate-slide-up">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink-foreground backdrop-blur">
+            <span className="eyebrow">
               <Sparkles className="size-3.5" aria-hidden="true" />
-              Smart tourism for India
+              PARYATAK smart tourism
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] text-ink-foreground sm:text-5xl md:text-6xl">
-              Discover. Plan. Experience.
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl">
+              Discover India{" "}
+              <span className="text-gradient-brand">beyond the usual routes.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-ink-foreground/85">
-              Explore India's destinations, discover hidden gems, build personalised trips, and
-              experience tourism beyond the usual tourist routes.
+            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+              Plan personalised trips, find hidden gems, check crowd levels and book local
+              experiences — so more of what you spend reaches the people who live there.
             </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="hero" size="xl">
+                <Link to="/ai-planner">
+                  <Sparkles className="size-4" /> Plan my trip with AI
+                </Link>
+              </Button>
+              <Button asChild variant="brandOutline" size="xl">
+                <Link to="/explore">Explore destinations</Link>
+              </Button>
+            </div>
 
             <form
               className="relative mt-8 max-w-xl"
@@ -113,7 +129,7 @@ function Home() {
               <label htmlFor="hero-search" className="sr-only">
                 Where do you want to go?
               </label>
-              <div className="flex items-center gap-2 rounded-2xl bg-surface p-2 shadow-lift">
+              <div className="flex items-center gap-2 rounded-full border border-border bg-surface/70 p-2 shadow-card backdrop-blur">
                 <Search className="ml-2 size-5 text-muted-foreground" aria-hidden="true" />
                 <Input
                   id="hero-search"
@@ -146,13 +162,18 @@ function Home() {
               ) : null}
             </form>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild variant="accent" size="xl">
-                <Link to="/explore">Explore destinations</Link>
-              </Button>
-              <Button asChild variant="onDark" size="xl">
-                <Link to="/hidden-gems">Find hidden gems</Link>
-              </Button>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                { value: `${destinations.length - gemCount}`, label: "Destinations" },
+                { value: `${gemCount}`, label: "Hidden gems" },
+                { value: `${stateCount}`, label: "States covered" },
+                { value: "₹0", label: "Platform booking fees" },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-2xl border border-border bg-card/60 p-4">
+                  <p className="text-2xl font-extrabold">{stat.value}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -200,7 +221,8 @@ function Home() {
       <section className="container-page py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold">Popular destinations</h2>
+            <span className="eyebrow">Popular right now</span>
+            <h2 className="mt-3 text-3xl font-extrabold">Where travellers are heading</h2>
             <p className="mt-2 text-muted-foreground">
               The places most travellers start with, with honest crowd levels and costs.
             </p>
@@ -220,11 +242,12 @@ function Home() {
       </section>
 
       {/* Hidden gems */}
-      <section className="bg-primary-soft/60 py-20">
+      <section className="border-y border-border bg-card/40 py-20">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-extrabold">Discover beyond the crowd</h2>
+              <span className="eyebrow">Off the trail</span>
+              <h2 className="mt-3 text-3xl font-extrabold">Discover beyond the crowd</h2>
               <p className="mt-2 max-w-2xl text-muted-foreground">
                 Quieter places a short hop from the landmarks everyone queues for.
               </p>
@@ -273,9 +296,56 @@ function Home() {
         </div>
       </section>
 
+      {/* AI planner + weather-aware travel */}
+      <section className="container-page grid gap-6 py-20 lg:grid-cols-2">
+        <div className="rounded-3xl border border-border bg-card p-8 shadow-card">
+          <span className="eyebrow">AI trip planner</span>
+          <h2 className="mt-3 text-3xl font-extrabold">A day-by-day plan in one minute</h2>
+          <p className="mt-3 text-muted-foreground">
+            Tell PARYATAK your destination, days, travellers, budget and interests. You get an
+            hour-by-hour itinerary, a transparent cost breakdown and cheaper swaps when the plan goes
+            over budget.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+            {[
+              "Interests and travel style shape every day",
+              "Budget maths you can check, not guesswork",
+              "Hidden gems and local experiences added in",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Button asChild variant="hero" size="lg" className="mt-7">
+            <Link to="/ai-planner">
+              Plan my trip <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div>
+          <span className="eyebrow">Weather-aware travel</span>
+          <h2 className="mt-3 text-3xl font-extrabold">
+            Plans that change when the weather does
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Every destination page suggests what to do based on the forecast — indoor crafts and
+            museums on wet days, early starts when it is hot.
+          </p>
+          {spotlight ? (
+            <div className="mt-6">
+              <WeatherPanel city={spotlight.name} />
+            </div>
+          ) : null}
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="container-page py-20">
-        <h2 className="text-3xl font-extrabold">How PARYATAK works</h2>
+        <span className="eyebrow">How it works</span>
+        <h2 className="mt-3 text-3xl font-extrabold">How PARYATAK works</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step) => (
             <div

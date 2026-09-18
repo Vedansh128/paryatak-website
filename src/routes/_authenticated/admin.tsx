@@ -133,7 +133,7 @@ function AdminDashboard() {
       <h1 className="text-4xl font-extrabold">Admin dashboard</h1>
       <p className="mt-3 text-muted-foreground">Platform health, verification and moderation.</p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
         {(
           [
             ["Destinations", destinations.filter((item) => !item.is_hidden_gem).length],
@@ -173,7 +173,13 @@ function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {allBusinesses.map((business) => (
+                {[...allBusinesses]
+                  .sort((a, b) => {
+                    const rank = (status: string) =>
+                      status === "Pending" ? 0 : status === "Rejected" ? 1 : 2;
+                    return rank(a.verification_status) - rank(b.verification_status);
+                  })
+                  .map((business) => (
                   <tr key={business.id}>
                     <td className="p-4 font-semibold">{business.name}</td>
                     <td className="p-4 text-muted-foreground">
@@ -215,8 +221,8 @@ function AdminDashboard() {
                         </Button>
                       </div>
                     </td>
-                  </tr>
-                ))}
+                    </tr>
+                  ))}
               </tbody>
             </table>
           </div>

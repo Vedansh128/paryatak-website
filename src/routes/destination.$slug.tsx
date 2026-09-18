@@ -4,6 +4,7 @@ import { CalendarDays, Clock, MapPin, Sparkles, Star, Wallet } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { CrowdBadge } from "@/components/destinations/CrowdBadge";
 import { WeatherPanel } from "@/components/destinations/WeatherPanel";
+import { ReviewSummary } from "@/components/destinations/ReviewSummary";
 import { destinationQuery, destinationsQuery, formatInr } from "@/lib/destinations-query";
 
 export const Route = createFileRoute("/destination/$slug")({
@@ -211,6 +212,8 @@ function DestinationDetail() {
               </ul>
             </section>
           ) : null}
+
+          <ReviewSummary slug={destination.slug} name={destination.name} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">

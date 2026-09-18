@@ -1,27 +1,31 @@
 # PARYATAK roadmap
 
-## Phase 1 — Foundation
-- [x] Backend enabled, destinations table + seed data
-- [x] Design system (teal/amber, Plus Jakarta Sans)
-- [x] Unique realistic photo for every destination and hidden gem (no repeats)
-- [x] Famous destinations added (Varanasi, Goa, Udaipur, Rishikesh, Amritsar, Jaisalmer, Leh, Darjeeling, Mysuru, Kochi)
-- [x] Navbar + footer, home page, explore, destination detail, hidden gems
+## Phase 1 — Foundation (done)
+- Design system, dark premium theme, navbar/footer, destinations data + images
+- Home, Explore, Hidden Gems, Destination detail
 
-## Phase 2 — Accounts & planning
-- [x] Login/register with roles (tourist, business owner, admin) + protected routes
-- [x] AI trip planner + deterministic budget planner, My Trips, favourites
-- [x] Local guide chat (AI with database fallback), weather (live key or demo), emergency contacts
-- [x] Profile editing
+## Phase 2 — Accounts & core flows (done)
+- Auth with roles, profiles/user_roles, favourites, trips, AI planner + budget maths
+- Experiences, experience detail, booking requests, emergency contacts
 
-## Phase 3 — Marketplace & dashboards
-- [x] Experiences, experience detail, booking requests, gated reviews
-- [x] Business dashboard (listing CRUD, accept/reject bookings, stats)
-- [x] Admin dashboard (statistics, business verification, review moderation)
-- [x] Map page with multi-stop smart route + directions
-- [x] Demo accounts (DEVELOPMENT DEMO ACCOUNTS: tourist@/business@/admin@paryatak.demo · Password123!)
+## Phase 3 — Dashboards & smart features (done)
+- Business dashboard (listings, experiences, bookings, reviews)
+- Admin dashboard (stats, verification, review moderation)
+- Weather (live key optional, demo fallback), local guide chat, map + route builder
 
-## Phase 4 — Visual direction & polish
-- [ ] Review https://gemspotter-ai.lovable.app/ and align PARYATAK's look with it
-- [ ] Review summary section ("What visitors say") on destination pages
-- [ ] Weather-aware section on the home page
-- [ ] Mobile pass over dashboards and tables
+## Phase 4 — Polish (done)
+- Dark premium re-theme across all pages, eyebrow section labels, pill nav
+- "What visitors say" review summary (AI with plain aggregation fallback)
+- Weather-aware home section
+- Mobile pass on dashboards and tables (2-col stat grids, scrollable tables)
+- Itinerary variety: per-slot notes, free hidden gems cost ₹0
+- Admin verification table sorts pending first
+
+## Verified end to end (Playwright)
+- Tourist: plan Jaipur 4 days / 3 travellers / ₹15,000 → itinerary + budget → save → My Trips
+- Booking: tourist requests Old City Heritage Walk → host sees Pending → Accept → Accepted
+- Admin: verify a pending business → verified count increases, badge shows publicly
+- All routes load, no console errors, mobile layouts checked at 390px
+
+## Demo logins (development only)
+tourist@paryatak.demo / business@paryatak.demo / admin@paryatak.demo — Password123!

@@ -36,13 +36,16 @@ export function Navbar() {
           <span className="text-lg font-extrabold tracking-tight">PARYATAK</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Main"
+          className="hidden items-center gap-1 rounded-full border border-border bg-card/60 p-1 lg:flex"
+        >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               activeOptions={{ exact: link.to === "/" }}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
+              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-primary-soft hover:text-primary"
               activeProps={{ className: "bg-primary-soft text-primary" }}
             >
               {link.label}
