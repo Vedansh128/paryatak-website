@@ -146,6 +146,7 @@ function RootComponent() {
           </main>
           <Footer />
         </div>
+        <ChatbotWidget />
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
