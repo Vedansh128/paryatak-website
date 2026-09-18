@@ -28,7 +28,19 @@ type AuthState = {
   signOut: () => Promise<void>;
 };
 
-const AuthContext = createContext<AuthState | null>(null);
+const unavailableAuthState: AuthState = {
+  loading: false,
+  user: null,
+  session: null,
+  name: "",
+  roles: [],
+  isBusiness: false,
+  isAdmin: false,
+  refresh: async () => undefined,
+  signOut: async () => undefined,
+};
+
+const AuthContext = createContext<AuthState>(unavailableAuthState);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -117,9 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (!context) throw new Error("useAuth must be used inside AuthProvider");
-  return context;
+  return useContext(AuthContext);
 }
 
 /** Creates the profile row and role for a newly registered user. */
