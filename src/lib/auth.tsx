@@ -55,22 +55,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
     let unsubscribe: (() => void) | undefined;
 
-    void getSupabase().then(async (supabase) => {
-      if (!active) return;
-      const { data } = await supabase.auth.getSession();
-      if (!active) return;
-      setSession(data.session);
-      await loadProfile(data.session?.user.id);
-      if (!active) return;
-      setLoading(false);
+    void getSupabase()
+      .then(async (supabase) => {
+        if (!active) return;
+        const { data } = await supabase.auth.getSession();
+        if (!active) return;
+        setSession(data.session);
+        await loadProfile(data.session?.user.id);
+        if (!active) return;
+        setLoading(false);
 
-      const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
-        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-        setSession(nextSession);
-        void loadProfile(nextSession?.user.id);
+        const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
+          if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+          setSession(nextSession);
+          void loadProfile(nextSession?.user.id);
+        });
+        unsubscribe = () => subscription.subscription.unsubscribe();
+      })
+      .catch((error: unknown) => {
+        console.error("PARYATAK account services failed to initialize", error);
+        if (!active) return;
+        setSession(null);
+        setName("");
+        setRoles([]);
+        setLoading(false);
       });
-      unsubscribe = () => subscription.subscription.unsubscribe();
-    });
 
     return () => {
       active = false;

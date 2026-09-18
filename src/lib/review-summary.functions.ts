@@ -13,9 +13,10 @@ export type ReviewSummary = {
   source: "ai" | "aggregate";
 };
 
-function publicClient() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+function publicClient(url: string | undefined, key: string | undefined) {
+  if (!url || !key) {
+    throw new Error("PARYATAK cloud data is temporarily unavailable. Please try again shortly.");
+  }
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
@@ -135,7 +136,10 @@ export const getReviewSummary = createServerFn({ method: "GET" })
     name: String(input.name).slice(0, 120),
   }))
   .handler(async ({ data }): Promise<ReviewSummary> => {
-    const { data: rows, error } = await publicClient()
+    const { data: rows, error } = await publicClient(
+      process.env["SUPABASE_URL"],
+      process.env["SUPABASE_PUBLISHABLE_KEY"],
+    )
       .from("reviews")
       .select("*")
       .eq("destination_slug", data.slug)
