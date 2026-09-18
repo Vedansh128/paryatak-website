@@ -13,7 +13,7 @@ import {
   formatInr,
 } from "@/lib/destinations-query";
 
-type Search = { q?: string; category?: string };
+type Search = { q?: string | undefined; category?: string | undefined };
 
 const SORTS = [
   { value: "recommended", label: "Recommended" },

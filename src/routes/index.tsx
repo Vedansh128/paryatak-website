@@ -106,7 +106,8 @@ function Home() {
               className="relative mt-8 max-w-xl"
               onSubmit={(event) => {
                 event.preventDefault();
-                navigate({ to: "/explore", search: { q: term.trim() || undefined } });
+                const q = term.trim();
+                navigate({ to: "/explore", search: q ? { q } : {} });
               }}
             >
               <label htmlFor="hero-search" className="sr-only">
