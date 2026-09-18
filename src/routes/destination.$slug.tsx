@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { CalendarDays, Clock, MapPin, Sparkles, Star, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CrowdBadge } from "@/components/destinations/CrowdBadge";
+import { WeatherPanel } from "@/components/destinations/WeatherPanel";
 import { destinationQuery, destinationsQuery, formatInr } from "@/lib/destinations-query";
 
 export const Route = createFileRoute("/destination/$slug")({
@@ -213,6 +214,7 @@ function DestinationDetail() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
+          <WeatherPanel city={destination.name} />
           <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
             <h2 className="text-lg font-bold">Trip snapshot</h2>
             <dl className="mt-4 space-y-4 text-sm">
