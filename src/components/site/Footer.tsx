@@ -11,14 +11,14 @@ const EXPLORE = [
 ] as const;
 
 const BUSINESS = [
-  { to: "/experiences", label: "Local hosts" },
-  { to: "/my-trips", label: "My Trips" },
+  { to: "/auth", label: "Join PARYATAK" },
+  { to: "/business", label: "Business Dashboard" },
 ] as const;
 
 const SUPPORT = [
   { to: "/emergency", label: "Emergency Assistance" },
   { to: "/local-guide", label: "Ask a question" },
-  { to: "/favorites", label: "Your favourites" },
+  { to: "/profile", label: "Your account" },
 ] as const;
 
 export function Footer() {
