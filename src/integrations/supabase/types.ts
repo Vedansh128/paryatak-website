@@ -14,7 +14,93 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      destinations: {
+        Row: {
+          best_time: string
+          categories: string[]
+          created_at: string
+          crowd_level: string
+          crowd_score: number
+          description: string
+          distance_note: string | null
+          estimated_cost: number
+          highlights: string[]
+          id: string
+          image: string
+          is_free: boolean
+          is_hidden_gem: boolean
+          lat: number | null
+          lng: number | null
+          name: string
+          near_of: string | null
+          nearby_places: string[]
+          popularity: number
+          rating: number
+          recommended_days: number
+          slug: string
+          state: string
+          summary: string
+          travel_styles: string[]
+          why_visit: string | null
+        }
+        Insert: {
+          best_time?: string
+          categories?: string[]
+          created_at?: string
+          crowd_level?: string
+          crowd_score?: number
+          description: string
+          distance_note?: string | null
+          estimated_cost?: number
+          highlights?: string[]
+          id?: string
+          image: string
+          is_free?: boolean
+          is_hidden_gem?: boolean
+          lat?: number | null
+          lng?: number | null
+          name: string
+          near_of?: string | null
+          nearby_places?: string[]
+          popularity?: number
+          rating?: number
+          recommended_days?: number
+          slug: string
+          state: string
+          summary: string
+          travel_styles?: string[]
+          why_visit?: string | null
+        }
+        Update: {
+          best_time?: string
+          categories?: string[]
+          created_at?: string
+          crowd_level?: string
+          crowd_score?: number
+          description?: string
+          distance_note?: string | null
+          estimated_cost?: number
+          highlights?: string[]
+          id?: string
+          image?: string
+          is_free?: boolean
+          is_hidden_gem?: boolean
+          lat?: number | null
+          lng?: number | null
+          name?: string
+          near_of?: string | null
+          nearby_places?: string[]
+          popularity?: number
+          rating?: number
+          recommended_days?: number
+          slug?: string
+          state?: string
+          summary?: string
+          travel_styles?: string[]
+          why_visit?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
