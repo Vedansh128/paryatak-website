@@ -8,7 +8,11 @@ import {
   type ReactNode,
 } from "react";
 import type { Session, User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+
+async function getSupabase() {
+  const { supabase } = await import("@/integrations/supabase/client");
+  return supabase;
+}
 
 export type Role = "tourist" | "business" | "admin";
 
@@ -38,6 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRoles([]);
       return;
     }
+    const supabase = await getSupabase();
     const [{ data: profile }, { data: roleRows }] = await Promise.all([
       supabase.from("profiles").select("name").eq("id", userId).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", userId),
@@ -48,23 +53,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let unsubscribe: (() => void) | undefined;
 
-    supabase.auth.getSession().then(async ({ data }) => {
+    void getSupabase().then(async (supabase) => {
+      if (!active) return;
+      const { data } = await supabase.auth.getSession();
       if (!active) return;
       setSession(data.session);
       await loadProfile(data.session?.user.id);
+      if (!active) return;
       setLoading(false);
-    });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      setSession(nextSession);
-      void loadProfile(nextSession?.user.id);
+      const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
+        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+        setSession(nextSession);
+        void loadProfile(nextSession?.user.id);
+      });
+      unsubscribe = () => subscription.subscription.unsubscribe();
     });
 
     return () => {
       active = false;
-      subscription.subscription.unsubscribe();
+      unsubscribe?.();
     };
   }, [loadProfile]);
 
@@ -78,11 +88,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isBusiness: roles.includes("business"),
       isAdmin: roles.includes("admin"),
       refresh: async () => {
+        const supabase = await getSupabase();
         const { data } = await supabase.auth.getSession();
         setSession(data.session);
         await loadProfile(data.session?.user.id);
       },
       signOut: async () => {
+        const supabase = await getSupabase();
         await supabase.auth.signOut();
         setSession(null);
         setName("");
@@ -103,6 +115,7 @@ export function useAuth() {
 
 /** Creates the profile row and role for a newly registered user. */
 export async function provisionAccount(userId: string, fullName: string, role: Role) {
+  const supabase = await getSupabase();
   await supabase.from("profiles").upsert({ id: userId, name: fullName });
   await supabase.from("user_roles").upsert({ user_id: userId, role }, { onConflict: "user_id,role" });
 }
