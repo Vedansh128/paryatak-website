@@ -1,0 +1,51 @@
+import { createServerFn } from "@tanstack/react-start";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
+
+export type Destination = Database["public"]["Tables"]["destinations"]["Row"];
+
+const SELECT_COLUMNS =
+  "id, slug, name, state, summary, description, image, lat, lng, categories, travel_styles, rating, estimated_cost, recommended_days, crowd_level, crowd_score, best_time, nearby_places, highlights, is_hidden_gem, near_of, distance_note, why_visit, is_free, popularity";
+
+function publicClient() {
+  const url = process.env["SUPABASE_URL"]!;
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+  return createClient<Database>(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: (input, init) => {
+        const headers = new Headers(init?.headers);
+        if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) {
+          headers.delete("Authorization");
+        }
+        headers.set("apikey", key);
+        return fetch(input, { ...init, headers });
+      },
+    },
+  });
+}
+
+/** All destinations and hidden gems, ordered by popularity. */
+export const listDestinations = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await publicClient()
+    .from("destinations")
+    .select(SELECT_COLUMNS)
+    .order("popularity", { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Destination[];
+});
+
+/** A single destination by slug, or null when it does not exist. */
+export const getDestination = createServerFn({ method: "GET" })
+  .inputValidator((input: { slug: string }) => ({ slug: String(input.slug) }))
+  .handler(async ({ data }) => {
+    const { data: rows, error } = await publicClient()
+      .from("destinations")
+      .select(SELECT_COLUMNS)
+      .eq("slug", data.slug)
+      .limit(1);
+
+    if (error) throw new Error(error.message);
+    return ((rows?.[0] as Destination | undefined) ?? null) as Destination | null;
+  });
